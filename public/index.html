@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIN FILTRO NEWS — Noticias y Farándula RD</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="theme-dark">
+  <header class="sf-header">
+    <div class="sf-header-inner">
+      <a href="#top" class="sf-brand" id="brandHomeLink">
+        <span class="sf-brand-badge">SF</span>
+        <span class="sf-brand-text">
+          <strong>SIN FILTRO NEWS</strong>
+          <small id="brandSubtitle">REPÚBLICA DOMINICANA · NOTICIAS &amp; FARÁNDULA</small>
+        </span>
+      </a>
+
+      <nav class="sf-categories" id="categoryNav" aria-label="Categorías"></nav>
+
+      <div class="sf-controls">
+        <input
+          type="search"
+          id="searchInput"
+          class="sf-search"
+          placeholder="Buscar noticia, equipo, institución..."
+          aria-label="Buscar noticias"
+        />
+        <select id="langSelect" class="sf-select" aria-label="Idioma">
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+          <option value="fr">FR</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="sf-main" id="top">
+    <section class="sf-hero">
+      <div class="sf-hero-copy">
+        <div class="sf-hero-toprow">
+          <span class="sf-live-dot" aria-hidden="true"></span>
+          <span class="sf-pill" id="heroBadge">EDICIÓN EN VIVO · PULSO DOMINICANO</span>
+        </div>
+        <h1 id="heroTitle">La calle, el país y la farándula al desnudo en <span>SIN FILTRO NEWS</span></h1>
+        <p id="heroDesc">
+          Cobertura directa sin rodeos desde República Dominicana — de la noticia urgente al espectáculo, con lectura completa en modal, audio TTS y cambio de idioma (ES / EN / FR).
+        </p>
+      </div>
+    </section>
+
+    <div class="sf-status-bar">
+      <span id="resultsCount">Cargando noticias...</span>
+      <span id="activeCategoryLabel">Categoría: Top</span>
+    </div>
+
+    <section class="sf-grid" id="newsGrid" aria-live="polite"></section>
+
+    <footer class="sf-footer-wrap">
+      <aside class="sf-curator-card" id="curatorCard">
+        <img
+          id="curatorAvatar"
+          src="./img/jerolin-perfil.jpg"
+          alt="Jerolin Montero"
+          class="sf-curator-avatar"
+        />
+        <div class="sf-curator-info">
+          <div class="sf-curator-header">
+            <strong id="curatorName">Jerolin Montero</strong>
+            <span class="sf-curator-tag">Editora &amp; Curadora</span>
+          </div>
+          <p id="curatorRole">
+            Estudiante de Ingeniería en Sistemas (cohorte 2024) y Técnica en Soporte de Redes y Sistemas Informáticos egresada del Politécnico Las Américas. Creadora y curadora de SIN FILTRO NEWS, con experiencia en desarrollo web (HTML, CSS, JavaScript, Bootstrap), aplicaciones multiplataforma (.NET MAUI / C#) y organización de información digital enfocada en la actualidad de República Dominicana.
+          </p>
+        </div>
+      </aside>
+    </footer>
+  </main>
+
+  <div class="sf-modal-backdrop" id="articleModal" hidden>
+    <div class="sf-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="sf-modal-close" id="closeModalBtn" aria-label="Cerrar">✕</button>
+      <img id="modalImage" src="" alt="" class="sf-modal-img" />
+      <div class="sf-modal-body">
+        <div class="sf-modal-meta">
+          <span id="modalSource" class="sf-badge-cyan"></span>
+          <span id="modalDate"></span>
+        </div>
+        <h2 id="modalTitle"></h2>
+        <p id="modalContent" class="sf-modal-text"></p>
+
+        <div class="sf-modal-tools">
+          <button type="button" id="ttsPlayBtn" class="sf-btn sf-btn-neon">🔊 Escuchar (TTS)</button>
+          <button type="button" id="ttsStopBtn" class="sf-btn sf-btn-ghost">⏹ Detener</button>
+          <a id="modalExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="sf-btn sf-btn-ghost">
+            ↗ Abrir fuente / WebView
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/cacheManager.js"></script>
+  <script src="./js/mockData.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
